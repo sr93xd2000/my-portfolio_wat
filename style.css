@@ -1,0 +1,427 @@
+/* ==========================================================================
+   1. VARIABLES & BASE STYLES (ตั้งค่าสีเขียวมิ้นต์และพื้นฐาน)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-mint: #4ade80;       /* เขียวมิ้นต์หลักสดใส */
+    --primary-hover: #22c55e;      /* เขียวมิ้นต์เข้มขึ้นตอน Hover */
+    --mint-light: #f0fdf4;         /* พื้นหลังเขียวมิ้นต์พาสเทลอ่อนๆ */
+    --mint-accent: #ccfbf1;        /* มิ้นต์อมฟ้าสำหรับจุดเด่น */
+    --dark-slate: #1e293b;         /* สีตัวอักษรหลัก (เทาเข้มเกือบดำ) */
+    --text-muted: #64748b;         /* สีตัวอักษรรอง */
+    --bg-gradient: linear-gradient(135deg, #f0fdf4 0%, #e6f4f1 100%);
+    --card-shadow: 0 10px 25px -5px rgba(74, 222, 128, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--dark-slate);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+a {
+    color: var(--primary-hover);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--dark-slate);
+}
+
+/* ==========================================================================
+   2. AUTH STYLES (สำหรับหน้า Login และ Signup)
+   ========================================================================== */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-box {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--card-shadow);
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+.login-box h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--dark-slate);
+    text-align: center;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--dark-slate);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-mint);
+    box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.15);
+}
+
+/* Buttons */
+.btn-login, .btn-secondary, .hero-btn .btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-login {
+    background: var(--primary-mint);
+    color: var(--dark-slate);
+    margin-top: 10px;
+}
+
+.btn-login:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid #cbd5e1;
+    margin-top: 12px;
+}
+
+.btn-secondary:hover {
+    background: #f8fafc;
+    color: var(--dark-slate);
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.auth-footer a {
+    font-weight: 600;
+}
+
+.error-text {
+    color: #ef4444;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* ==========================================================================
+   3. PORTFOLIO STYLES (สำหรับหน้าแรก / เกี่ยวกับ / ผลงาน)
+   ========================================================================== */
+
+/* Header & Navigation */
+header {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(74, 222, 128, 0.1);
+}
+
+nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav .logo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--dark-slate);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 24px;
+}
+
+nav ul a {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+nav ul a:hover {
+    color: var(--primary-hover);
+}
+
+/* Main Content Layout */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+section {
+    padding: 60px 0;
+    border-bottom: 1px dashed rgba(74, 222, 128, 0.2);
+}
+
+section h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 40px;
+    height: 4px;
+    background: var(--primary-mint);
+    border-radius: 2px;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 80px 0;
+}
+
+.profile-container {
+    margin-bottom: 24px;
+}
+
+.profile-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ffffff;
+    box-shadow: var(--card-shadow);
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.hero h2 {
+    font-size: 1.5rem;
+    color: var(--primary-hover);
+    margin-bottom: 15px;
+}
+.hero h2::after { display: none; } /* ซ่อนเส้นใต้ใน hero */
+
+.hero p {
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    font-size: 1.1rem;
+}
+
+.hero-btn .btn {
+    width: auto;
+    padding: 12px 35px;
+    background: var(--dark-slate);
+    color: #ffffff;
+}
+
+.hero-btn .btn:hover {
+    background: var(--primary-hover);
+    color: var(--dark-slate);
+    transform: translateY(-3px);
+}
+
+/* About Section */
+#about p {
+    font-size: 1.05rem;
+    margin-bottom: 30px;
+}
+
+#about h3 {
+    margin: 25px 0 15px 0;
+    color: var(--dark-slate);
+}
+
+#about ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#about ul li {
+    background: #ffffff;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid rgba(74, 222, 128, 0.2);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+/* Project & Certificate Grids */
+.project-grid, .certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.project-card, .certificate-card {
+    background: #ffffff;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(74, 222, 128, 0.1);
+    transition: var(--transition);
+}
+
+.project-card:hover, .certificate-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 30px -10px rgba(74, 222, 128, 0.2);
+}
+
+.project-card img, .certificate-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.project-card h3, .certificate-info h3 {
+    padding: 20px 20px 5px 20px;
+    font-size: 1.2rem;
+}
+
+.project-card p, .certificate-info p {
+    padding: 0 20px 20px 20px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.project-card a {
+    display: block;
+    background: var(--mint-light);
+    text-align: center;
+    padding: 12px;
+    font-weight: 600;
+    border-top: 1px solid rgba(74, 222, 128, 0.1);
+}
+
+.project-card a:hover {
+    background: var(--primary-mint);
+    color: var(--dark-slate);
+}
+
+/* Contact Section */
+#contact p {
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(74, 222, 128, 0.1);
+    background: #ffffff;
+}
+
+/* Responsive Design สำหรับมือถือ */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+    nav ul {
+        gap: 15px;
+        font-size: 0.95rem;
+    }
+    .hero h1 { font-size: 2rem; }
+    .login-box { padding: 30px 20px; }
+}
+/* ==========================================================================
+   BUTTON LOGOUT STYLES (เพิ่มเติมสำหรับปุ่มออกจากระบบ)
+   ========================================================================== */
+nav ul li a.btn-logout {
+    background-color: #fee2e2;      /* สีพื้นหลังแดงพาสเทลอ่อนๆ ให้ตัดกับสีมิ้นต์ */
+    color: #ef4444;                /* สีตัวอักษรแดงแจ้งเตือน */
+    padding: 6px 16px;             /* เว้นระยะรอบตัวอักษร */
+    border-radius: 30px;           /* ทำขอบมนสไตล์โมเดิร์น */
+    font-weight: 600;              /* ตัวหนาขึ้นเล็กน้อย */
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    transition: all 0.3s ease;     /* เอฟเฟกต์การเปลี่ยนสีแบบนุ่มนวล */
+}
+
+nav ul li a.btn-logout:hover {
+    background-color: #ef4444;     /* เมื่อเมาส์ชี้ พื้นหลังเปลี่ยนเป็นสีแดงเข้ม */
+    color: #ffffff;                /* ตัวอักษรเปลี่ยนเป็นสีขาว */
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2); /* เพิ่มเงาฟุ้งด้านล่างปุ่ม */
+    transform: translateY(-1px);   /* เอฟเฟกต์ลอยขึ้นเล็กน้อย */
+}
+
+/* ปรับแต่งสำหรับหน้าจอมือถือ (Responsive) */
+@media (max-width: 768px) {
+    nav ul li a.btn-logout {
+        display: inline-block;
+        margin-top: 5px;
+        padding: 8px 20px;
+    }
+}

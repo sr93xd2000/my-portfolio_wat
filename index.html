@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="dog.jpg">
+    <title>wat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="login-box">
+            <h2>เข้าสู่ระบบ</h2>
+            <p class="subtitle">กรุณากรอกข้อมูลเพื่อลงชื่อเข้าใช้งาน</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">ชื่อผู้ใช้งาน หรือ อีเมล</label>
+                    <input type="text" id="username" placeholder="admin" autocomplete="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">รหัสผ่าน</label>
+                    <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" required>
+                </div>
+                
+                <button type="submit" class="btn-login">เข้าสู่ระบบ</button>
+                <button type="button" class="btn-secondary" onclick="window.location.href='signup.html'">สมัครสมาชิก</button>
+                <div class="auth-footer">ยังไม่มีบัญชี? <a href="signup.html">คลิกที่นี่</a></div>
+                <div id="errorDisplay" class="error-text"></div>
+            </form>
+        </div>
+    </div>
+    <script src="server.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
